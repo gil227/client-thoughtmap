@@ -5,7 +5,8 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { storeViewport } from "@src/store/store.viewport.ts";
 import { NODE } from "@src/constant/constant.ts";
 import { useEffect, useRef } from "react";
-import { storeIsEdit } from "@src/store/store.nodes.ts";
+import { storeIsEdit, storeNodes } from "@src/store/store.nodes.ts";
+import { utilNodeCalcHeight } from "@src/util/util.node.ts";
 
 interface INodeWrapperCSS {
   x: number;
@@ -36,17 +37,24 @@ const Wrapper = {
     height: "100%",
     pointerEvents: "none",
   }),
-  node: styled.div<{ styleInfo: INodeWrapperCSS }>(({ styleInfo }) => ({
-    position: "absolute",
-    pointerEvents: "auto",
-    left: `${styleInfo.x}px`,
-    top: `${styleInfo.y}px`,
-    width: `${styleInfo.width}px`,
-    height: `${styleInfo.height}px`,
-  })),
+  node: styled.div<{ styleInfo: INodeWrapperCSS; scale: number }>(
+    ({ styleInfo, scale }) => ({
+      position: "absolute",
+      pointerEvents: "auto",
+      left: `${styleInfo.x}px`,
+      top: `${styleInfo.y}px`,
+      width: `${styleInfo.width}px`,
+      height: `${styleInfo.height}px`,
+      transform: `scale(${scale})`,
+      transformOrigin: "0 0",
+    }),
+  ),
 };
 
 const TextFiled = {
+  input: styled.input({
+    position: "absolute",
+  }),
   textArea: styled.textarea<{ styleInfo: ITextAreaCSS }>(({ styleInfo }) => ({
     position: "absolute",
     left: 0,
@@ -59,9 +67,20 @@ const TextFiled = {
     top: `${styleInfo.y}px`,
     width: `${styleInfo.width}px`,
     height: `${styleInfo.height}px`,
+    maxHeight: `${NODE.MAX_HEIGHT}px`,
     margin: "0 auto",
     resize: "none",
     outline: "none",
+    paddingRight: "2px",
+    "&::-webkit-scrollbar": {
+      width: "3px",
+    },
+    "&::-webkit-scrollbar-track": {
+      background: `#222227`,
+    },
+    "&::-webkit-scrollbar-thumb": {
+      background: `#303037`,
+    },
   })),
 };
 
@@ -71,6 +90,7 @@ function NodeEditorText({ patchFn, nodeObj }: IProps) {
   const correctionFlag = useRef(false);
   const textAreaEl = useRef<HTMLTextAreaElement | null>(null);
   const setIsEdit = useSetAtom(storeIsEdit);
+  const setNodes = useSetAtom(storeNodes);
   const viewport = useAtomValue(storeViewport);
   const { x, y } = canvasDashboardToViewport(viewport, {
     x: nodeObj.positionX,
@@ -112,7 +132,7 @@ function NodeEditorText({ patchFn, nodeObj }: IProps) {
 
   return (
     <Wrapper.cover>
-      <Wrapper.node styleInfo={wrapperNodeStyle}>
+      <Wrapper.node styleInfo={wrapperNodeStyle} scale={viewport.scale}>
         <TextFiled.textArea
           styleInfo={textAreaStyle}
           defaultValue={currentValue}
@@ -120,6 +140,20 @@ function NodeEditorText({ patchFn, nodeObj }: IProps) {
           onBlur={(e) => {
             onCorrection(e.currentTarget);
             setIsEdit(false);
+          }}
+          onChange={(e) => {
+            const content = {
+              ...nodeObj.content,
+              body: e.currentTarget.value || undefined,
+            };
+
+            const height = utilNodeCalcHeight({ ...nodeObj, content });
+            if (height === nodeObj.height) return;
+            setNodes((prev) => {
+              return prev.map((item) =>
+                item.id === nodeObj.id ? { ...item, height } : item,
+              );
+            });
           }}
         ></TextFiled.textArea>
       </Wrapper.node>
