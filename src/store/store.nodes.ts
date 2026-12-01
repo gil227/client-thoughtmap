@@ -1,6 +1,7 @@
-import {atom} from "jotai";
-import type {TNode} from "@src/interface/interface.api.ts";
+import { atom } from "jotai";
+import type { TNode } from "@src/interface/interface.api.ts";
+import type { TEditMode } from "@src/interface/interface.ts";
 
 export const storeNodes = atom<TNode[]>([]);
-export const storeSelectNode = atom<string|null>(null);
-export const storeIsEdit = atom<boolean>(false);
+export const storeSelectNode = atom<string | null>(null);
+export const storeEditMode = atom<TEditMode>(null);
