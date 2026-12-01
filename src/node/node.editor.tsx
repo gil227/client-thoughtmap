@@ -1,7 +1,7 @@
 import NodeEditorText from "@src/node/node.editor.text.tsx";
 import { useAtomValue } from "jotai";
 import {
-  storeIsEdit,
+  storeEditMode,
   storeNodes,
   storeSelectNode,
 } from "@src/store/store.nodes.ts";
@@ -13,7 +13,7 @@ interface IProps {
 
 function NodeEditor({ patchFn }: IProps) {
   const selectNodeId = useAtomValue(storeSelectNode);
-  const isEdit = useAtomValue(storeIsEdit);
+  const isEdit = useAtomValue(storeEditMode);
   const nodes = useAtomValue(storeNodes);
   const nodeInfo = nodes.find((node) => node.id === selectNodeId);
 
