@@ -52,4 +52,8 @@ export interface IDrawImage {
   dh: number;
 }
 
-export type TEditMode = "title" | "body" | null;
+export type TEditMode =
+  | { mode: "title" }
+  | { mode: "body" }
+  | { mode: "label" | "value"; index: number }
+  | null;
