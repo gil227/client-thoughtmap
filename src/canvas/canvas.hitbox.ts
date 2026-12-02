@@ -30,5 +30,16 @@ export const canvasHitboxText = (node: TNode, mouseY: number): TEditMode => {
     node.positionY + NODE.PADDING <= mouseY &&
     mouseY <= node.positionY + NODE.PADDING + NODE.FONT_LINE_HEIGHT;
 
-  return isTitle ? "title" : "body";
+  return isTitle ? { mode: "title" } : { mode: "body" };
+};
+
+export const canvasHitboxList = (node: TNode, mouseX:number, mouseY: number): TEditMode => {
+  const bodyStartY = node.positionY + NODE.PADDING + NODE.FONT_LINE_HEIGHT + NODE.FONT_TITLE_TEXT_SPACING;
+
+  if(mouseY < bodyStartY) return {mode:"title"};
+
+  const listIndex = Math.floor((mouseY - bodyStartY) / NODE.FONT_LINE_HEIGHT);
+  const splitX = node.positionX + NODE.PADDING + (node.width - NODE.PADDING*2)/2;
+
+  return {mode:mouseX < splitX ? "label":"value",index:listIndex};
 };
