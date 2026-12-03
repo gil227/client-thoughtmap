@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { NODE } from "@src/constant/constant.ts";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { IHooksNode, TNode } from "@src/interface/interface.api.ts";
 import { useSetAtom } from "jotai";
 import { storeEditMode, storeNodes } from "@src/store/store.nodes.ts";
@@ -53,6 +53,13 @@ function NodeEditorTitle({ patchFn, nodeObj }: IProps) {
       changes: { ...nodeObj.content, content },
     });
   };
+
+  useEffect(
+    () => () => {
+      correctionFlag.current = false;
+    },
+    [],
+  );
 
   return (
     <TextFiled.input
