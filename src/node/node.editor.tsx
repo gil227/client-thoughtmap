@@ -70,16 +70,18 @@ function NodeEditor({ patchFn }: IProps) {
     y,
   };
 
+  if (!editMode) return null;
+
   return (
     <Wrapper.cover>
       <Wrapper.node styleInfo={wrapperNodeStyle} scale={viewport.scale}>
-        {editMode?.mode === "title" && (
+        {editMode.mode === "title" && (
           <NodeEditorTitle nodeObj={nodeInfo} patchFn={patchFn} />
         )}
-        {nodeInfo.type === "text" && (
+        {nodeInfo.type === "text" && editMode.mode === "body" && (
           <NodeEditorText patchFn={patchFn} nodeObj={nodeInfo} />
         )}
-        {nodeInfo.type === "list" && (
+        {nodeInfo.type === "list" && editMode.mode !== "title" && (
           <NodeEditorList patchFn={patchFn} nodeObj={nodeInfo} />
         )}
       </Wrapper.node>
