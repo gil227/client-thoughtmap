@@ -4,7 +4,11 @@ import {
   canvasClamp,
   canvasViewportToDashboard,
 } from "@src/canvas/canvas.transform.ts";
-import { canvasHitbox, canvasHitboxText } from "@src/canvas/canvas.hitbox.ts";
+import {
+  canvasHitbox,
+  canvasHitboxList,
+  canvasHitboxText,
+} from "@src/canvas/canvas.hitbox.ts";
 import {
   storeEditMode,
   storeNodes,
@@ -178,6 +182,10 @@ export const canvasPointer = (
 
     if (nodeHit.type === "text") {
       store.set(storeEditMode, canvasHitboxText(nodeHit, y));
+    }
+
+    if (nodeHit.type === "list") {
+      store.set(storeEditMode, canvasHitboxList(nodeHit, x, y));
     }
 
     console.log(store.get(storeEditMode));
