@@ -1,4 +1,4 @@
-import type { TNode } from "@src/interface/interface.api.ts";
+import type { TNode, TNodeList } from "@src/interface/interface.api.ts";
 import { NODE } from "@src/constant/constant.ts";
 import type { TEditMode } from "@src/interface/interface.ts";
 
@@ -33,13 +33,35 @@ export const canvasHitboxText = (node: TNode, mouseY: number): TEditMode => {
   return isTitle ? { mode: "title" } : { mode: "body" };
 };
 
-export const canvasHitboxList = (node: TNode, mouseX:number, mouseY: number): TEditMode => {
-  const bodyStartY = node.positionY + NODE.PADDING + NODE.FONT_LINE_HEIGHT + NODE.FONT_TITLE_TEXT_SPACING;
+export const canvasHitboxList = (
+  node: TNode,
+  mouseX: number,
+  mouseY: number,
+): TEditMode => {
+  const bodyStartY =
+    node.positionY +
+    NODE.PADDING +
+    NODE.FONT_LINE_HEIGHT +
+    NODE.FONT_TITLE_TEXT_SPACING;
 
-  if(mouseY < bodyStartY) return {mode:"title"};
+  if (mouseY < bodyStartY) return { mode: "title" };
 
   const listIndex = Math.floor((mouseY - bodyStartY) / NODE.FONT_LINE_HEIGHT);
-  const splitX = node.positionX + NODE.PADDING + (node.width - NODE.PADDING*2)/2;
+  const splitX =
+    node.positionX + NODE.PADDING + (node.width - NODE.PADDING * 2) / 2;
 
-  return {mode:mouseX < splitX ? "label":"value",index:listIndex};
+  return { mode: mouseX < splitX ? "label" : "value", index: listIndex };
+};
+
+export const canvasHitboxListBtn = (
+  node: TNodeList,
+  mouseX: number,
+  mouseY: number,
+) => {
+  const minX = node.positionX;
+  const maxX = node.positionX + node.width + 10;
+  const minY =
+    node.positionY + node.height - NODE.PADDING - NODE.FONT_LINE_HEIGHT;
+  const maxY = node.positionY + node.height;
+  return mouseX >= minX && maxX >= mouseX && mouseY >= minY && maxY >= mouseY;
 };
