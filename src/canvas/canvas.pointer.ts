@@ -7,10 +7,12 @@ import {
 import {
   canvasHitbox,
   canvasHitboxList,
+  canvasHitboxListBtn,
   canvasHitboxText,
 } from "@src/canvas/canvas.hitbox.ts";
 import {
   storeEditMode,
+  storeNodeListHover,
   storeNodes,
   storeSelectNode,
 } from "@src/store/store.nodes.ts";
@@ -101,7 +103,26 @@ export const canvasPointer = (
     if (onPress) store.set(storeKeyboardCursor, "panning");
   };
   const onPointerMove = (e: PointerEvent) => {
+    if (
+      !isPanning &&
+      !isDrag &&
+      !onPress &&
+      store.get(storeToolbarCursor) === "select"
+    ) {
+      const { x, y } = canvasViewportToDashboard(store.get(storeViewport), {
+        x: e.offsetX,
+        y: e.offsetY,
+      });
+      const node = utilNode(store);
+
+      const next = node?.type === "list" && canvasHitboxListBtn(node, x, y);
+      if (next !== store.get(storeNodeListHover))
+        store.set(storeNodeListHover, next);
+      return;
+    }
+
     if (!isPanning && !isDrag) return;
+
     const selectNode = store.get(storeSelectNode);
     const viewportSize = store.get(storeViewportSize);
     const storeViewportState = store.get(storeViewport);
