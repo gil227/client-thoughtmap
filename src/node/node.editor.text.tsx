@@ -23,7 +23,7 @@ const TextFiled = {
     left: 0,
     right: 0,
     border: "none",
-    backgroundColor: NODE.BASE_BG,
+    backgroundColor: NODE.LINE_COLOR,
     font: `${NODE.FONT_TEXT}/${NODE.FONT_LINE_HEIGHT}px ${NODE.FONT_FAMILY}`,
     letterSpacing: NODE.FONT_LETTER_SPACING,
     color: NODE.FONT_COLOR_TEXT,

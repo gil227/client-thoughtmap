@@ -13,8 +13,8 @@ interface IProps {
 const TextFiled = {
   input: styled.input<{ width: number }>(({ width }) => ({
     position: "absolute",
-    backgroundColor: NODE.BASE_BG,
-    width: `${width}px`,
+    backgroundColor: NODE.LINE_COLOR,
+    width: `${width - NODE.PADDING * 2}px`,
     height: `${NODE.FONT_LINE_HEIGHT}px`,
     top: `${NODE.PADDING}px`,
     left: `${NODE.PADDING}px`,
