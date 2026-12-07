@@ -56,4 +56,5 @@ export type TEditMode =
   | { mode: "title" }
   | { mode: "body" }
   | { mode: "label" | "value"; index: number }
+  | { mode: "image" }
   | null;
