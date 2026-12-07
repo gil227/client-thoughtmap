@@ -2,6 +2,7 @@ import NodeEditorText from "@src/node/node.editor.text.tsx";
 import { useAtomValue } from "jotai";
 import {
   storeEditMode,
+  storeNodeListHover,
   storeNodes,
   storeSelectNode,
 } from "@src/store/store.nodes.ts";
@@ -11,6 +12,7 @@ import NodeEditorList from "@src/node/node.editor.list.tsx";
 import { storeViewport } from "@src/store/store.viewport.ts";
 import { canvasDashboardToViewport } from "@src/canvas/canvas.transform.ts";
 import NodeEditorTitle from "@src/node/node.editor.title.tsx";
+import NodeEditorImage from "@src/node/node.editor.image.tsx";
 
 interface IProps {
   patchFn: IHooksNode["onPatch"];
@@ -37,7 +39,6 @@ const Wrapper = {
   node: styled.div<{ styleInfo: INodeWrapperCSS; scale: number }>(
     ({ styleInfo, scale }) => ({
       position: "absolute",
-      pointerEvents: "auto",
       left: `${styleInfo.x}px`,
       top: `${styleInfo.y}px`,
       width: `${styleInfo.width}px`,
@@ -50,13 +51,14 @@ const Wrapper = {
 
 function NodeEditor({ patchFn }: IProps) {
   const selectNodeId = useAtomValue(storeSelectNode);
-  const isEdit = useAtomValue(storeEditMode);
   const nodes = useAtomValue(storeNodes);
   const editMode = useAtomValue(storeEditMode);
   const viewport = useAtomValue(storeViewport);
-  const nodeInfo = nodes.find((node) => node.id === selectNodeId);
+  const hoverId = useAtomValue(storeNodeListHover);
+  const targetEl = editMode ? selectNodeId : hoverId;
+  const nodeInfo = nodes.find((node) => node.id === targetEl);
 
-  if (!selectNodeId || !isEdit || !nodeInfo) return null;
+  if (!nodeInfo) return null;
 
   const { x, y } = canvasDashboardToViewport(viewport, {
     x: nodeInfo.positionX,
@@ -70,19 +72,20 @@ function NodeEditor({ patchFn }: IProps) {
     y,
   };
 
-  if (!editMode) return null;
-
   return (
     <Wrapper.cover>
       <Wrapper.node styleInfo={wrapperNodeStyle} scale={viewport.scale}>
-        {editMode.mode === "title" && (
+        {editMode?.mode === "title" && (
           <NodeEditorTitle nodeObj={nodeInfo} patchFn={patchFn} />
         )}
-        {nodeInfo.type === "text" && editMode.mode === "body" && (
+        {nodeInfo.type === "text" && editMode?.mode === "body" && (
           <NodeEditorText patchFn={patchFn} nodeObj={nodeInfo} />
         )}
-        {nodeInfo.type === "list" && editMode.mode !== "title" && (
+        {nodeInfo.type === "list" && editMode?.mode !== "title" && (
           <NodeEditorList patchFn={patchFn} nodeObj={nodeInfo} />
+        )}
+        {nodeInfo.type === "image" && editMode?.mode !== "title" && (
+          <NodeEditorImage nodeObj={nodeInfo} patchFn={patchFn} />
         )}
       </Wrapper.node>
     </Wrapper.cover>
