@@ -53,6 +53,14 @@ export const canvasHitboxList = (
   return { mode: mouseX < splitX ? "label" : "value", index: listIndex };
 };
 
+export const canvasHitboxImage = (node: TNode, mouseY: number): TEditMode => {
+  const isTitle =
+    node.positionY + NODE.PADDING <= mouseY &&
+    mouseY <= node.positionY + NODE.PADDING + NODE.FONT_LINE_HEIGHT;
+
+  return isTitle ? { mode: "title" } : { mode: "image" };
+};
+
 export const canvasHitboxListBtn = (
   node: TNodeList,
   mouseX: number,
@@ -63,5 +71,7 @@ export const canvasHitboxListBtn = (
   const minY =
     node.positionY + node.height - NODE.PADDING - NODE.FONT_LINE_HEIGHT;
   const maxY = node.positionY + node.height;
-  return mouseX >= minX && maxX >= mouseX && mouseY >= minY && maxY >= mouseY;
+  return mouseX >= minX && maxX >= mouseX && mouseY >= minY && maxY >= mouseY
+    ? node.id
+    : null;
 };
