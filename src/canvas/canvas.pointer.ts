@@ -6,6 +6,7 @@ import {
 } from "@src/canvas/canvas.transform.ts";
 import {
   canvasHitbox,
+  canvasHitboxImage,
   canvasHitboxList,
   canvasHitboxListBtn,
   canvasHitboxText,
@@ -109,15 +110,19 @@ export const canvasPointer = (
       !onPress &&
       store.get(storeToolbarCursor) === "select"
     ) {
+      const nodes = store.get(storeNodes);
+      const prevListId = store.get(storeNodeListHover);
       const { x, y } = canvasViewportToDashboard(store.get(storeViewport), {
         x: e.offsetX,
         y: e.offsetY,
       });
-      const node = utilNode(store);
-
-      const next = node?.type === "list" && canvasHitboxListBtn(node, x, y);
-      if (next !== store.get(storeNodeListHover))
-        store.set(storeNodeListHover, next);
+      const prev = nodes.find((n) => n.id === prevListId);
+      if (prev?.type === "list" && canvasHitboxListBtn(prev, x, y)) return;
+      const node = canvasHitbox(nodes, x, y);
+      const hitListNodeId =
+        node?.type === "list" ? canvasHitboxListBtn(node, x, y) : null;
+      if (prevListId !== hitListNodeId)
+        store.set(storeNodeListHover, hitListNodeId);
       return;
     }
 
@@ -209,7 +214,9 @@ export const canvasPointer = (
       store.set(storeEditMode, canvasHitboxList(nodeHit, x, y));
     }
 
-    console.log(store.get(storeEditMode));
+    if (nodeHit.type === "image") {
+      store.set(storeEditMode, canvasHitboxImage(nodeHit, y));
+    }
   };
 
   //클릭 드래그
