@@ -10,7 +10,7 @@ interface IProps {
 }
 
 function NodeEditorList({ patchFn, nodeObj }: IProps) {
-  const isHover = useAtomValue(storeNodeListHover);
+  const hoverId = useAtomValue(storeNodeListHover);
   const editMode = useAtomValue(storeEditMode);
   const isEditMode =
     editMode?.mode === "label" || editMode?.mode === "value" ? editMode : null;
@@ -24,7 +24,9 @@ function NodeEditorList({ patchFn, nodeObj }: IProps) {
           key={`${isEditMode.mode}-${isEditMode.index}`}
         />
       )}
-      {isHover && <NodeUnitListAddBtn nodeObj={nodeObj} patchFn={patchFn} />}
+      {hoverId === nodeObj.id && (
+        <NodeUnitListAddBtn nodeObj={nodeObj} patchFn={patchFn} />
+      )}
     </>
   );
 }
