@@ -41,7 +41,7 @@ export const NODE = {
     if (type === "S") return 200;
     return 320;
   },
-  ADD_BUTTON_SIZE: 20,
+  ADD_BUTTON_SIZE: 24,
   PADDING: 16,
   BASE_BG: "#1C1C21",
   BASE_BORDER_COLOR: "#2C2C33",
