@@ -53,7 +53,7 @@ export const utilNodeBaseValue = (type: TNodeMake["type"]): TNodeMake => {
       type: "image",
       content: {
         title: "새 노드",
-        url: "https://images.unsplash.com/photo-1794136006725-c08fd5b269f3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        url: "",
         ratio: 1.4,
       },
       width: NODE.WIDTH_PRESET("L"),
