@@ -23,6 +23,7 @@ const TextFiled = {
     color: NODE.FONT_COLOR_TITLE,
     border: "none",
     outline: "none",
+    pointerEvents: "auto",
   })),
 };
 

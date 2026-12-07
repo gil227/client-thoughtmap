@@ -35,6 +35,7 @@ const TextFiled = {
     resize: "none",
     outline: "none",
     paddingRight: "2px",
+    pointerEvents: "auto",
     "&::-webkit-scrollbar": {
       width: "3px",
     },

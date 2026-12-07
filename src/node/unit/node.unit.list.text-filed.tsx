@@ -21,6 +21,7 @@ const TextField = {
     left: `${NODE.PADDING}px`,
     outline: "none",
     background: NODE.LINE_COLOR,
+    pointerEvents: "auto",
     border: `none`,
     color: NODE.FONT_COLOR_TITLE,
     textAlign: mode === "label" ? "left" : "right",
