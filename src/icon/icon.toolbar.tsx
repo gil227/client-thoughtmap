@@ -47,3 +47,13 @@ export const IconNodeImage = (props: SVGProps<SVGSVGElement>) => (
         <path d="M6.5 17.5l4-4.2 2.5 2.5 1.5-1.4 3 3.1" />
     </svg>
 );
+
+export const IconListAddItem = (props: SVGProps<SVGSVGElement>) => (
+    <svg {...base} {...props}>
+        <circle cx="4.5" cy="4.5" r="1" fill="#fff" stroke="none" />
+        <circle cx="4.5" cy="9" r="1" fill="#fff" stroke="none" />
+        <path d="M11 4.5h9M11 9h9" />
+        <path d="M4.5 15.5v5M2 18h5" strokeWidth={2.25} />
+        <path d="M11 18h6" />
+    </svg>
+);
