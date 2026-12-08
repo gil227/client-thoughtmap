@@ -1,0 +1,52 @@
+@font-face {
+    font-family: 'Pretendard Variable';
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+    src: url('@src/font/PretendardVariable.woff2') format('woff2-variations');
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #root {
+    height: 100%;
+    background-color: #131318;
+    font-family: 'Pretendard Variable', sans-serif;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+img, svg, canvas, video {
+    display: block;
+    max-width: 100%;
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+button {
+    border-radius: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+canvas {
+    overscroll-behavior: none;
+    background-color:#0E0E13;
+}

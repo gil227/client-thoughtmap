@@ -1,8 +1,8 @@
 import type {
     ICanvasViewport,
     TDashboardTargetPosition, TViewportTargetPosition
-} from "../interface/interface.ts";
-import {DASHBOARD} from "../constant/constant.ts";
+} from "@src/interface/interface.ts";
+import {DASHBOARD} from "@src/constant/constant.ts";
 
 // 뷰포트 상태값: 브라우저의 캔버스 영역이 대시보드(월드)의 시작점(왼쪽위 모서리좌표)과 배율값
 // 대시보드: 작업영역의 전체 (월드)
@@ -40,15 +40,19 @@ export const canvasViewportToDashboard = (v:ICanvasViewport,t:TViewportTargetPos
     return {x,y}
 };
 
+/**/
+export const canvasClampZoom = (scale:number,width:number,height:number) =>{
+    const size = DASHBOARD.MAX - DASHBOARD.MIN;
+    const minScale = Math.max(width/size, height/size,DASHBOARD.MIN_SCALE);
+
+    return  Math.min(Math.max(scale,minScale),DASHBOARD.MAX_SCALE);
+}
+
 /*
 * 캔버스 줌, xy이동 최소 최대 제한 함수
 * */
 export const canvasClamp = (v:ICanvasViewport,width:number,height:number):ICanvasViewport =>{
-    const size = DASHBOARD.MAX - DASHBOARD.MIN;
-
-    const minScale = Math.max(width/size, height/size,DASHBOARD.MIN_SCALE);
-    const scale = Math.min(Math.max(v.scale,minScale),DASHBOARD.MAX_SCALE);
-
+    const scale = canvasClampZoom(v.scale,width,height);
     const currentViewWidth =  width/scale;
     const currentViewHeight =  height/scale;
 
