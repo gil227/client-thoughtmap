@@ -16,6 +16,7 @@ import NodeEditorImage from "@src/node/node.editor.image.tsx";
 
 interface IProps {
   patchFn: IHooksNode["onPatch"];
+  uploadImgFn: IHooksNode["onUploadImage"];
 }
 
 interface INodeWrapperCSS {
@@ -49,7 +50,7 @@ const Wrapper = {
   ),
 };
 
-function NodeEditor({ patchFn }: IProps) {
+function NodeEditor({ patchFn, uploadImgFn }: IProps) {
   const selectNodeId = useAtomValue(storeSelectNode);
   const nodes = useAtomValue(storeNodes);
   const editMode = useAtomValue(storeEditMode);
@@ -85,7 +86,7 @@ function NodeEditor({ patchFn }: IProps) {
           <NodeEditorList patchFn={patchFn} nodeObj={nodeInfo} />
         )}
         {nodeInfo.type === "image" && editMode?.mode !== "title" && (
-          <NodeEditorImage nodeObj={nodeInfo} patchFn={patchFn} />
+          <NodeEditorImage nodeObj={nodeInfo} uploadFn={uploadImgFn} />
         )}
       </Wrapper.node>
     </Wrapper.cover>
