@@ -4,11 +4,13 @@ import type {
   TNode,
   INodePatch,
   TNodeMake,
+  TNodeImage,
 } from "@src/interface/interface.api.ts";
 import WithCredentialFetch from "@src/util/util.credential.fetch.ts";
 import { utilNodeBaseValue } from "@src/util/util.node.ts";
 import { useSetAtom } from "jotai";
 import { storeSelectNode } from "@src/store/store.nodes.ts";
+import { utilImageResize } from "@src/util/util.image.resize.ts";
 
 export const useNodeMutate = () => {
   const setSelectNode = useSetAtom(storeSelectNode);
@@ -95,9 +97,52 @@ export const useNodeMutate = () => {
     },
   });
 
+  const {mutate:onUploadImage} = useMutation({
+    //프리사인드 URL 방식
+    mutationFn: async ({node,file}:{node:TNodeImage,file:File}) => {
+      const {blob,ratio} = await utilImageResize(file);
+
+      const urlRes = await WithCredentialFetch(`${API_PASS.CANVAS_LIST}/${node.canvasId}/images/upload-url`, {
+        method: "POST",
+      })
+
+      if(!urlRes.ok) throw new Error("URL 발급 실패");
+
+      const {uploadUrl,url} = await urlRes.json();
+      const form = new FormData();
+      form.append("cacheControl","31536000");
+      form.append("",blob);
+
+      const upRes = await fetch(uploadUrl,{
+        method:"PUT",
+        body:form
+      });
+
+      if(!upRes.ok) throw new Error("이미지 업로드 실패");
+
+      const patchRes = await WithCredentialFetch(`${API_PASS.CANVAS_LIST}/${node.canvasId}/nodes/${node.id}`,{
+        method: "PATCH",
+        body:JSON.stringify({content:{...node.content,url,ratio}})
+      })
+
+      if(!patchRes.ok) throw new Error("수정실패");
+      return patchRes.json();
+    },
+    onSuccess:(update)=>{
+      queryClient.setQueryData<TNode[]>(
+        QUERY_KEY.CANVAS_NODES(update.canvasId),
+        (before) => {
+          return before?.map((node)=>{
+            return node.id === update.id ? update : node;
+          })
+        });
+    }
+  })
+
   return {
     onPatchNode,
     onMakeNode,
     onDeleteNode,
+    onUploadImage
   };
 };
