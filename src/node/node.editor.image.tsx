@@ -2,13 +2,12 @@ import styled from "@emotion/styled";
 import { NODE } from "@src/constant/constant.ts";
 import type { IHooksNode, TNodeImage } from "@src/interface/interface.api.ts";
 import React, { useEffect, useRef } from "react";
-import { utilImageResize } from "@src/util/util.image.resize.ts";
 import { useSetAtom } from "jotai";
 import { storeEditMode } from "@src/store/store.nodes.ts";
 
 interface IProps {
   nodeObj: TNodeImage;
-  patchFn: IHooksNode["onPatch"];
+  uploadFn: IHooksNode["onUploadImage"];
 }
 
 interface IInputFiledCSS {
@@ -36,13 +35,14 @@ const ImageFiled = {
   }),
 };
 
-function NodeEditorImage({ nodeObj, patchFn }: IProps) {
+function NodeEditorImage({ nodeObj, uploadFn }: IProps) {
   const setEditMode = useSetAtom(storeEditMode);
   const inputEl = useRef<HTMLInputElement | null>(null);
-  const onChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.currentTarget.files?.[0];
     if (!file) return;
-    const { blob, ratio } = await utilImageResize(file);
+
+    uploadFn({ node: nodeObj, file: file });
 
     setEditMode(null);
   };
