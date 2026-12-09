@@ -157,6 +157,21 @@ export const utilNodeImageLoad = (url: string) => {
 };
 
 /*
+ * 이미지타입 노드 이미지 업로드 후 이미지로드체크
+ * */
+export const utilNodeImagePreload = (url: string) => {
+  return new Promise<void>((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      imageCache.set(url, { status: "loaded", img });
+      resolve();
+    };
+    img.onerror = () => resolve();
+    img.src = url;
+  });
+};
+
+/*
  * 이미지 크롭 후 drawImage 함수
  * */
 export const utilNodeDrawImage = ({
