@@ -4,10 +4,11 @@ import type { IHooksNode, TNodeImage } from "@src/interface/interface.api.ts";
 import React, { useEffect, useRef } from "react";
 import { useSetAtom } from "jotai";
 import { storeEditMode } from "@src/store/store.nodes.ts";
+import { ComponentsApiLoading } from "@src/components/api/components.api.loading.tsx";
 
 interface IProps {
   nodeObj: TNodeImage;
-  uploadFn: IHooksNode["onUploadImage"];
+  uploadFn: IHooksNode["uploadImage"];
 }
 
 interface IInputFiledCSS {
@@ -42,9 +43,7 @@ function NodeEditorImage({ nodeObj, uploadFn }: IProps) {
     const file = e.currentTarget.files?.[0];
     if (!file) return;
 
-    uploadFn({ node: nodeObj, file: file });
-
-    setEditMode(null);
+    uploadFn.fetch({ node: nodeObj, file: file });
   };
   const inputFieldStyle = {
     width: nodeObj.width - NODE.PADDING * 2,
@@ -68,12 +67,16 @@ function NodeEditorImage({ nodeObj, uploadFn }: IProps) {
   }, []);
   return (
     <ImageFiled.label styleInfo={inputFieldStyle}>
-      <ImageFiled.input
-        ref={inputEl}
-        type={"file"}
-        accept={"image/*"}
-        onChange={onChange}
-      />
+      {uploadFn.isPending ? (
+        <ComponentsApiLoading />
+      ) : (
+        <ImageFiled.input
+          ref={inputEl}
+          type={"file"}
+          accept={"image/*"}
+          onChange={onChange}
+        />
+      )}
     </ImageFiled.label>
   );
 }

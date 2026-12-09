@@ -89,5 +89,8 @@ export interface IHooksNode {
     canvasId: string;
     type: TNodeMake["type"];
   }) => void;
-  onUploadImage: ({ node, file }: { node: TNodeImage; file: File }) => void;
+  uploadImage: {
+    fetch: ({ node, file }: { node: TNodeImage; file: File }) => void;
+    isPending: boolean;
+  };
 }

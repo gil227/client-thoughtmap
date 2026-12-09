@@ -18,7 +18,7 @@ import { canvasCursor } from "@src/canvas/canvas.cursor.ts";
 export const useNodeDraw = (
   canvasRef: RefObject<HTMLCanvasElement | null>,
   canvasId: string,
-  { onPatch, onDelete, onMake }: Omit<IHooksNode, "onUploadImage">,
+  { onPatch, onDelete, onMake }: Omit<IHooksNode, "uploadImage">,
 ) => {
   const store = useStore();
 
