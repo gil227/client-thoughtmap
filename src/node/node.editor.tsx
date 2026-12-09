@@ -16,7 +16,7 @@ import NodeEditorImage from "@src/node/node.editor.image.tsx";
 
 interface IProps {
   patchFn: IHooksNode["onPatch"];
-  uploadImgFn: IHooksNode["onUploadImage"];
+  uploadImgFn: IHooksNode["uploadImage"];
 }
 
 interface INodeWrapperCSS {

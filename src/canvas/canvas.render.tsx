@@ -22,7 +22,7 @@ function CanvasRender({ canvasId }: { canvasId: string }) {
     store.set(storeSelectNode, null);
   }, [canvasId, store]);
 
-  const { onPatchNode, onMakeNode, onDeleteNode, onUploadImage } =
+  const { onPatchNode, onMakeNode, onDeleteNode, uploadImage } =
     useNodeMutate();
   useNodeList(canvasId);
   useNodeDraw(canvasEl, canvasId, {
@@ -34,7 +34,7 @@ function CanvasRender({ canvasId }: { canvasId: string }) {
   return (
     <Wrapper>
       <canvas ref={canvasEl}></canvas>
-      <NodeEditor patchFn={onPatchNode} uploadImgFn={onUploadImage} />
+      <NodeEditor patchFn={onPatchNode} uploadImgFn={uploadImage} />
     </Wrapper>
   );
 }

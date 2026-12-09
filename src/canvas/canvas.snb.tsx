@@ -12,6 +12,7 @@ import { ComponentsApiLoading } from "@src/components/api/components.api.loading
 const S = {
   Section: styled.section({
     flex: `0 0 ${CLIENT_SNB.WIDTH}px`,
+    position: "relative",
     height: "100vh",
   }),
   ListWrap: styled.ul({
