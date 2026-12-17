@@ -38,29 +38,30 @@ function NodeEditorTitle({ patchFn, nodeObj }: IProps) {
   const onCorrection = (el: HTMLTextAreaElement | HTMLInputElement | null) => {
     if (!el) return;
     if (correctionFlag.current) return;
+    if (originValue.current === el.value) return;
     correctionFlag.current = true;
 
-    if (originValue.current === el.value) return;
-
-    const content = { title: el.value };
+    const title = { title: el.value };
 
     setNodes((prev) =>
-      prev.map((n) => (n.id === nodeObj.id ? { ...n, ...content } : n)),
+      prev.map((n) =>
+        n.id === nodeObj.id ? { ...n, ...n.content, ...title } : n,
+      ),
     );
 
     patchFn({
       id: nodeObj.id,
       canvasId: nodeObj.canvasId,
-      changes: { ...nodeObj.content, content },
+      changes: { content: { ...nodeObj.content, ...title } },
     });
   };
 
-  useEffect(
-    () => () => {
-      correctionFlag.current = false;
-    },
-    [],
-  );
+  useEffect(() => {
+    const el = textTitleEl.current;
+    return () => {
+      onCorrection(el);
+    };
+  }, []);
 
   return (
     <TextFiled.input
