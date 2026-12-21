@@ -14,11 +14,7 @@ const Bg = {
   })),
 };
 
-export const IconLoginEmail = ({
-  bgColor,
-}: {
-  bgColor: string | undefined;
-}) => (
+export const IconLoginEmail = ({ bgColor }: { bgColor?: string }) => (
   <Bg.circle bg={bgColor}>
     <svg
       width="18"
@@ -37,11 +33,7 @@ export const IconLoginEmail = ({
   </Bg.circle>
 );
 
-export const IconLoginPassword = ({
-  bgColor,
-}: {
-  bgColor: string | undefined;
-}) => (
+export const IconLoginPassword = ({ bgColor }: { bgColor?: string }) => (
   <Bg.circle bg={bgColor}>
     <svg
       width="18"
