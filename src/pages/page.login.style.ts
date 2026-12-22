@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { NODE } from "@src/constant/constant.ts";
+import { Link } from "react-router";
 
 export const LoginStyles = {
   Wrapper: {
@@ -37,17 +38,29 @@ export const LoginStyles = {
       borderTopLeftRadius: "2px",
       borderTopRightRadius: "2px",
       "+ label": {
+        position: "relative",
         borderTop: "none",
+        alignItems: "center",
         borderRadius: 0,
         borderBottomLeftRadius: "2px",
         borderBottomRightRadius: "2px",
       },
       input: {
         border: "none",
+        width: "100%",
         background: "transparent",
         color: "#E4E1E6",
         outline: "none",
+        fontSize: "14px",
+        paddingRight: "40px",
       },
+    }),
+    join: styled.p({
+      marginTop: "100px",
+      paddingTop: "28px",
+      borderTop: "1px solid #27272D",
+      display: "flex",
+      justifyContent: "space-between",
     }),
   },
 
@@ -68,5 +81,31 @@ export const LoginStyles = {
   Input: {
     email: styled.input({}),
     password: styled.input({}),
+  },
+
+  Submit: {
+    button: styled.button({
+      display: "block",
+      marginLeft: "auto",
+      marginTop: "26px",
+      background: "#302943",
+      fontSize: "14px",
+      padding: "7px 26px",
+      color: "#D0BCFF",
+      borderRadius: "30px",
+      fontWeight: "700",
+    }),
+  },
+
+  Join: {
+    button: styled(Link)({
+      fontSize: "14px",
+      color: "#D0BCFF",
+      textDecoration: "underline",
+    }),
+    disclaimer: styled.p({
+      fontSize: "13px",
+      color: "#929094",
+    }),
   },
 };

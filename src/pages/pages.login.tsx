@@ -1,17 +1,22 @@
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 import React from "react";
 import { useLogin } from "@src/hooks/use.login.ts";
 import { CLIENT_PASS } from "@src/constant/constant.ts";
 import { LoginStyles } from "@src/pages/page.login.style.ts";
 import { ComponentsPagesKeyVisual } from "@src/components/pages/components.pages.keyvisual.tsx";
-import { IconLoginEmail, IconLoginPassword } from "@src/icon/icon.login.tsx";
-const { Wrapper, Container, Text, Input } = LoginStyles;
+import {
+  IconLoginEmail,
+  IconLoginEye,
+  IconLoginPassword,
+} from "@src/icon/icon.login.tsx";
+const { Wrapper, Container, Text, Input, Submit, Join } = LoginStyles;
 
 function PagesLogin() {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [isError, setIsError] = useState<boolean>(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
   const { login } = useLogin();
   const navigate = useNavigate();
 
@@ -60,13 +65,20 @@ function PagesLogin() {
               <IconLoginPassword />
               <Input.password
                 placeholder={"Password"}
-                type="password"
+                type={isPasswordVisible ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <IconLoginEye
+                isOpen={isPasswordVisible}
+                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+              />
             </Container.label>
-            <button type={"submit"}>로그인</button>
-            <Link to={CLIENT_PASS.SIGN_UP}>회원가입</Link>
+            <Submit.button type={"submit"}>LOGIN</Submit.button>
+            <Container.join>
+              <Join.disclaimer>아직 계정이 없으신가요?</Join.disclaimer>
+              <Join.button to={CLIENT_PASS.SIGN_UP}>회원가입</Join.button>
+            </Container.join>
             {isError && <p>로그인 실패</p>}
           </form>
         </Wrapper.filed>
