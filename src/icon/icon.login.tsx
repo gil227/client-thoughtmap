@@ -52,3 +52,46 @@ export const IconLoginPassword = ({ bgColor }: { bgColor?: string }) => (
     </svg>
   </Bg.circle>
 );
+
+export const IconLoginEye = ({
+  isOpen = false,
+  onClick,
+}: {
+  isOpen?: boolean;
+  onClick: () => void;
+}) => {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#929094"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{
+        cursor: "pointer",
+        position: "absolute",
+        right: "20px",
+        transform: "translateY(1px)",
+      }}
+      onClick={onClick}
+    >
+      {isOpen ? (
+        <>
+          <path d="M2 12C7 5 17 5 22 12C17 19 7 19 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      ) : (
+        <>
+          <path d="M2 9C7 15 17 15 22 9" />
+          <path d="M5.5 12L3.5 15.5" />
+          <path d="M12 13.5V18" />
+          <path d="M18.5 12L20.5 15.5" />
+        </>
+      )}
+    </svg>
+  );
+};
