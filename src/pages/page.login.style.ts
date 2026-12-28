@@ -31,19 +31,23 @@ export const LoginStyles = {
   },
 
   Container: {
-    label: styled.label({
+    label: styled.label<{ outline?: string }>(({ outline }) => ({
+      position: "relative",
       display: "flex",
       padding: "10px 10px 10px 14px",
-      border: `1px solid ${NODE.BASE_BORDER_COLOR}`,
+      border: `1px solid ${outline ?? NODE.BASE_BORDER_COLOR}`,
+      zIndex: outline ? "1" : "unset",
       borderTopLeftRadius: "2px",
       borderTopRightRadius: "2px",
       "+ label": {
         position: "relative",
-        borderTop: "none",
         alignItems: "center",
+        marginTop: "-1px",
         borderRadius: 0,
-        borderBottomLeftRadius: "2px",
-        borderBottomRightRadius: "2px",
+        ":last-of-type": {
+          borderBottomLeftRadius: "2px",
+          borderBottomRightRadius: "2px",
+        },
       },
       input: {
         border: "none",
@@ -54,7 +58,7 @@ export const LoginStyles = {
         fontSize: "14px",
         paddingRight: "40px",
       },
-    }),
+    })),
     join: styled.p({
       marginTop: "100px",
       paddingTop: "28px",
@@ -75,6 +79,12 @@ export const LoginStyles = {
       fontSize: "13px",
       color: "#929094",
       marginTop: "8px",
+    }),
+    Validate: styled.p({
+      fontWeight: "400",
+      fontSize: "10px",
+      color: "#929094",
+      marginTop: "3px",
     }),
   },
 
