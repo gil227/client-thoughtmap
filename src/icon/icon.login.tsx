@@ -11,6 +11,7 @@ const Bg = {
     borderRadius: "50%",
     marginRight: "16px",
     backgroundColor: bg ?? "#2A2A2D",
+    flex: "0 0 auto",
   })),
 };
 
@@ -95,3 +96,78 @@ export const IconLoginEye = ({
     </svg>
   );
 };
+
+const Tooltip = {
+  wrap: styled.span({
+    position: "absolute",
+    padding: "4px 3px",
+    display: "flex",
+    right: 0,
+    top: 0,
+    flex: "0 0 auto",
+    background: "#18181d",
+    cursor: "pointer",
+    outline: "none",
+    transform: "translate(50%,-50%)",
+    "&:hover > [role='tooltip'], &:focus-visible > [role='tooltip']": {
+      opacity: 1,
+      visibility: "visible",
+      transform: "translateY(0)",
+    },
+  }),
+  bubble: styled.span({
+    position: "absolute",
+    right: "-6px",
+    bottom: "calc(100% + 10px)",
+    width: "max-content",
+    maxWidth: "220px",
+    padding: "8px 12px",
+    background: "#27272D",
+    border: "1px solid #753031",
+    borderRadius: "4px",
+    color: "#E4E1E6",
+    fontSize: "12px",
+    lineHeight: 1.5,
+    opacity: 0,
+    visibility: "hidden",
+    transform: "translateY(4px)",
+    transition: "opacity .15s, transform .15s, visibility .15s",
+    pointerEvents: "none",
+    // 말풍선 꼬리
+    "::after": {
+      content: '""',
+      position: "absolute",
+      right: "12px",
+      top: "100%",
+      width: "8px",
+      height: "8px",
+      background: "#27272D",
+      borderRight: "1px solid #753031",
+      borderBottom: "1px solid #753031",
+      transform: "translateY(-4px) rotate(45deg)",
+    },
+  }),
+};
+
+export const IconLoginValidateInfo = ({ message }: { message?: string }) => (
+  <Tooltip.wrap tabIndex={0} aria-label={message}>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="#18181d"
+      stroke="#753031"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6" />
+      <circle cx="12" cy="7.5" r="0.6" fill="#753031" strokeWidth="1.6" />
+    </svg>
+    <Tooltip.bubble role="tooltip">
+      {message ?? "이메일 형식이 올바르지 않습니다."}
+    </Tooltip.bubble>
+  </Tooltip.wrap>
+);
