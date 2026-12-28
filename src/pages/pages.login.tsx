@@ -51,12 +51,12 @@ function PagesLogin() {
               생각을 연결하는 나만의 캔버스를 만들어 보세요.
             </Text.Disclaimer>
           </Wrapper.Title>
-          <form onSubmit={onLoginHandler}>
+          <form onSubmit={onLoginHandler} noValidate>
             <Container.label>
               <IconLoginEmail bgColor={"#302943"} />
               <Input.email
-                placeholder={"Email"}
-                type="text"
+                placeholder={"이메일 주소"}
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -64,7 +64,7 @@ function PagesLogin() {
             <Container.label>
               <IconLoginPassword />
               <Input.password
-                placeholder={"Password"}
+                placeholder={"비밀번호"}
                 type={isPasswordVisible ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
