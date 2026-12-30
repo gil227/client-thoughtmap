@@ -72,13 +72,8 @@ export const IconLoginEye = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      style={{
-        cursor: "pointer",
-        position: "absolute",
-        right: "20px",
-        transform: "translateY(1px)",
-      }}
       onClick={onClick}
+      style={{ cursor: "pointer" }}
     >
       {isOpen ? (
         <>
