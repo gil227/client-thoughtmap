@@ -6,6 +6,7 @@ import { ComponentsPagesKeyVisual } from "@src/components/pages/components.pages
 import { LoginStyles } from "@src/pages/page.login.style.ts";
 import {
   IconLoginEmail,
+  IconLoginEye,
   IconLoginPassword,
   IconLoginValidateInfo,
 } from "@src/icon/icon.login.tsx";
@@ -13,13 +14,26 @@ import {
   utilValidateEmail,
   utilValidatePassword,
 } from "@src/util/util.validate.ts";
+import styled from "@emotion/styled";
+import PopupMessage from "@src/components/popup/popup.message.tsx";
 const { Wrapper, Text, Submit, Container, Input, Join } = LoginStyles;
+
+const VisibleWrapper = styled.span({
+  background: "#18181D",
+  position: "absolute",
+  right: "10px",
+  top: 0,
+  padding: "10px",
+  transform: "translateY(-50%)",
+  zIndex: 99,
+});
 
 function PagesSignup() {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [checkPassword, setCheckPassword] = useState<string>("");
   const [isError, setIsError] = useState<boolean | undefined>();
+  const [isVisible, setIsVisible] = useState<boolean>(false);
   const isOutlineHighlight = (isHighlight: boolean) => {
     return isHighlight ? "#753031" : undefined;
   };
@@ -76,7 +90,7 @@ function PagesSignup() {
             >
               <IconLoginPassword />
               <Input.password
-                type="password"
+                type={isVisible ? "text" : "password"}
                 placeholder={"비밀번호"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -90,7 +104,7 @@ function PagesSignup() {
             >
               <IconLoginPassword />
               <Input.password
-                type="password"
+                type={isVisible ? "text" : "password"}
                 placeholder={"비밀번호 확인"}
                 value={checkPassword}
                 onChange={(e) => setCheckPassword(e.target.value)}
@@ -100,9 +114,19 @@ function PagesSignup() {
                   message={isValidateBlock.checkPassword}
                 />
               )}
+              <VisibleWrapper>
+                <IconLoginEye
+                  onClick={() => setIsVisible(!isVisible)}
+                  isOpen={isVisible}
+                />
+              </VisibleWrapper>
             </Container.label>
             <Submit.button type={"submit"}>가입하기</Submit.button>
-            {isError && <p>가입실패</p>}
+            <PopupMessage
+              title="이메일 중복"
+              message="이미 사용 중인 이메일입니다"
+              isOpen={true}
+            />
             {isError !== undefined && !isError && (
               <>
                 <p>가입성공</p>
