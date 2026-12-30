@@ -56,7 +56,7 @@ export const LoginStyles = {
         color: "#E4E1E6",
         outline: "none",
         fontSize: "14px",
-        paddingRight: "40px",
+        paddingRight: "10px",
       },
     })),
     join: styled.p({
