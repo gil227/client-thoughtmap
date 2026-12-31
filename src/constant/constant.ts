@@ -24,10 +24,13 @@ export const CLIENT_PASS = {
 export const DASHBOARD = {
   MIN: -10000,
   MAX: 10000,
-  GRID: 50,
+  GRID: 10,
   MIN_SCALE: 0.1,
   MAX_SCALE: 5,
   ZOOM_SPEED: 0.02,
+  RULER_BG_HEIGHT: 40,
+  //RULER_LONG_HEIGHT는 최소0, 최대1
+  RULER_LONG_HEIGHT: 0.6,
 };
 
 export const QUERY_KEY = {
