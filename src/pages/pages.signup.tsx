@@ -122,11 +122,14 @@ function PagesSignup() {
               </VisibleWrapper>
             </Container.label>
             <Submit.button type={"submit"}>가입하기</Submit.button>
-            <PopupMessage
-              title="이메일 중복"
-              message="이미 사용 중인 이메일입니다"
-              isOpen={true}
-            />
+            {/*TODO: 팝업 ui 작업 완료 api 연결작업 필요*/}
+            {isError && (
+              <PopupMessage
+                title="이메일 중복"
+                message="이미 사용 중인 이메일입니다"
+                isOpen={true}
+              />
+            )}
             {isError !== undefined && !isError && (
               <>
                 <p>가입성공</p>
