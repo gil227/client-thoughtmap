@@ -21,7 +21,6 @@ export const canvasRuler = ({
   dashboard,
   selectNode,
 }: IProps) => {
-  console.log(viewport.scale);
   const scaleByNumber =
     viewport.scale < 0.4 ? (viewport.scale < 0.2 ? 400 : 200) : 100;
   const scaleByGrid =
