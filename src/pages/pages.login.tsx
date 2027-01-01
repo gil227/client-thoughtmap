@@ -79,6 +79,7 @@ function PagesLogin() {
               <Join.disclaimer>아직 계정이 없으신가요?</Join.disclaimer>
               <Join.button to={CLIENT_PASS.SIGN_UP}>회원가입</Join.button>
             </Container.join>
+            {/*TODO: 팝업 연결*/}
             {isError && <p>로그인 실패</p>}
           </form>
         </Wrapper.filed>
