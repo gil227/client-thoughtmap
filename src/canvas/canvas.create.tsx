@@ -136,7 +136,6 @@ function CanvasCreate(props: IProps) {
       if (!res?.ok) throw new Error("생성 실패");
       return res.json();
     },
-    // promise를 반환해 목록이 갱신될 때까지 만드는 중 상태를 유지한다
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: [QUERY_KEY.CANVAS_LIST],
@@ -205,9 +204,9 @@ function CanvasCreate(props: IProps) {
           placeholder="캔버스 이름을 입력하세요"
           value={canvasName}
           readOnly={isPending}
+          maxLength={40}
           onChange={(e) => {
             setCanvasName(e.target.value);
-            // 이름을 고치면 이전 실패 표시를 지운다
             if (isError) reset();
           }}
         />
