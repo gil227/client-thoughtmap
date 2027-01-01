@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import styled from "@emotion/styled";
 import { NODE } from "@src/constant/constant.ts";
-import iconCloud from "@src/assets/thoughtmap_cloude_mat.png";
+import iconCloud from "@src/assets/thoughtmap_cloude_mat.webp";
 
 interface IFramePopupCreate {
   isOpen: boolean;
