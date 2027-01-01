@@ -101,7 +101,6 @@ export const useNodeDraw = (
           node,
           isSelect: node.id === selectedNode,
           store,
-          selectNodeInfo: utilNode(store),
         }),
       );
 
@@ -110,6 +109,7 @@ export const useNodeDraw = (
         dpr,
         viewport: getCurrentViewport,
         dashboard: getRulerEndPosition,
+        selectNode: utilNode(store),
       });
       frame = requestAnimationFrame(loop);
     };
