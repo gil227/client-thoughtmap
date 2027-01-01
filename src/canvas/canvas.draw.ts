@@ -7,12 +7,24 @@ import { NODE } from "@src/constant/constant.ts";
 import { storeViewport } from "@src/store/store.viewport.ts";
 import { canvasTypeList } from "@src/canvas/type/canvas.type.list.ts";
 import { canvasTypeImage } from "@src/canvas/type/canvas.type.image.ts";
+import { canvasDashboardToViewport } from "@src/canvas/canvas.transform.ts";
+import type {
+  ICanvasViewport,
+  TDashboardTargetPosition,
+} from "@src/interface/interface.ts";
 
 interface ICanvasDraw {
   ctx: CanvasRenderingContext2D;
   node: TNode;
   isSelect: boolean;
   store: Store;
+}
+
+interface ICanvasDrawDot {
+  ctx: CanvasRenderingContext2D;
+  dpr: number;
+  viewport: ICanvasViewport;
+  dashboard: TDashboardTargetPosition;
 }
 
 export const canvasDraw = ({ ctx, node, isSelect, store }: ICanvasDraw) => {
@@ -89,4 +101,27 @@ export const canvasDrawDispatch = (
       positionY: selectNode.positionY + moveY,
     },
   ]);
+};
+
+export const canvasDrawDot = ({
+  ctx,
+  dpr,
+  viewport,
+  dashboard,
+}: ICanvasDrawDot) => {
+  let gap = 24;
+  while (gap * viewport.scale < 16) gap *= 2;
+  const fromX = Math.floor(viewport.x / gap) * gap;
+  const fromY = Math.floor(viewport.y / gap) * gap;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#212124";
+  ctx.beginPath();
+  for (let i = fromX; i <= dashboard.x; i += gap) {
+    for (let j = fromY; j <= dashboard.y; j += gap) {
+      const { x, y } = canvasDashboardToViewport(viewport, { x: i, y: j });
+      ctx.moveTo(x + 1, y);
+      ctx.arc(x, y, 1, 0, Math.PI * 2);
+    }
+  }
+  ctx.fill();
 };

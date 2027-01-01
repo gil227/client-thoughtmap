@@ -7,13 +7,14 @@ import {
   canvasDashboardToViewport,
   canvasViewportToDashboard,
 } from "@src/canvas/canvas.transform.ts";
-import { canvasDraw } from "@src/canvas/canvas.draw.ts";
+import { canvasDraw, canvasDrawDot } from "@src/canvas/canvas.draw.ts";
 import { canvasRuler } from "@src/canvas/canvas.ruler.ts";
 import { storeViewport, storeViewportSize } from "@src/store/store.viewport.ts";
 import { useStore } from "jotai";
 import { storeNodes, storeSelectNode } from "@src/store/store.nodes.ts";
 import type { IHooksNode } from "@src/interface/interface.api.ts";
 import { canvasCursor } from "@src/canvas/canvas.cursor.ts";
+import { utilNode } from "@src/util/util.node.ts";
 
 export const useNodeDraw = (
   canvasRef: RefObject<HTMLCanvasElement | null>,
@@ -76,6 +77,14 @@ export const useNodeDraw = (
         { x: 0, y: 0 },
       );
 
+      //배경 점
+      canvasDrawDot({
+        ctx,
+        dpr,
+        viewport: getCurrentViewport,
+        dashboard: getRulerEndPosition,
+      });
+
       ctx.setTransform(
         dpr * getCurrentViewport.scale,
         0,
@@ -87,7 +96,12 @@ export const useNodeDraw = (
 
       const selectedNode = store.get(storeSelectNode);
       nodes.forEach((node) =>
-        canvasDraw({ ctx, node, isSelect: node.id === selectedNode, store }),
+        canvasDraw({
+          ctx,
+          node,
+          isSelect: node.id === selectedNode,
+          store,
+        }),
       );
 
       canvasRuler({
@@ -95,6 +109,7 @@ export const useNodeDraw = (
         dpr,
         viewport: getCurrentViewport,
         dashboard: getRulerEndPosition,
+        selectNode: utilNode(store),
       });
       frame = requestAnimationFrame(loop);
     };
