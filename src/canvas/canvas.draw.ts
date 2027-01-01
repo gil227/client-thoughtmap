@@ -18,7 +18,6 @@ interface ICanvasDraw {
   node: TNode;
   isSelect: boolean;
   store: Store;
-  selectNodeInfo?: TNode;
 }
 
 interface ICanvasDrawDot {
@@ -28,28 +27,10 @@ interface ICanvasDrawDot {
   dashboard: TDashboardTargetPosition;
 }
 
-export const canvasDraw = ({
-  ctx,
-  node,
-  isSelect,
-  store,
-  selectNodeInfo,
-}: ICanvasDraw) => {
+export const canvasDraw = ({ ctx, node, isSelect, store }: ICanvasDraw) => {
   const minX = node.positionX + NODE.PADDING;
   const minY = node.positionY + NODE.PADDING + NODE.FONT_LINE_HEIGHT / 2;
   const viewport = store.get(storeViewport);
-  ctx.beginPath();
-
-  if (selectNodeInfo) {
-    /*ctx.fillStyle = "#3E335D";
-    ctx.fillRect(
-      0,
-      DASHBOARD.RULER_BG_HEIGHT,
-      selectNodeInfo.width,
-      selectNodeInfo.height,
-    );
-    ctx.fill();*/
-  }
   ctx.beginPath();
 
   //노드 기본컬러
